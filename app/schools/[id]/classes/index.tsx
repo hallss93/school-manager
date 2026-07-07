@@ -11,7 +11,7 @@ import {
   AppHeader,
   ConfirmDialog,
   EmptyState,
-  LoadingState,
+  ListSkeleton,
 } from '@/shared/components';
 import { useAppToast, useResponsive } from '@/shared/hooks';
 import { colors } from '@/shared/theme';
@@ -73,7 +73,7 @@ export default function ClassesScreen() {
 
   const renderContent = () => {
     if (isLoading && totalCount === 0) {
-      return <LoadingState message="Carregando turmas..." />;
+      return <ListSkeleton columns={columns} />;
     }
 
     if (error && totalCount === 0) {

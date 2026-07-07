@@ -9,7 +9,7 @@ import type { School } from '@/features/schools/types';
 import {
   AppHeader,
   EmptyState,
-  LoadingState,
+  ListSkeleton,
   SearchBar,
 } from '@/shared/components';
 import { useResponsive } from '@/shared/hooks';
@@ -38,7 +38,7 @@ export default function SchoolsScreen() {
 
   const renderContent = () => {
     if (isLoading && totalCount === 0) {
-      return <LoadingState message="Carregando escolas..." />;
+      return <ListSkeleton columns={columns} />;
     }
 
     if (error && totalCount === 0) {
