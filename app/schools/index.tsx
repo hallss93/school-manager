@@ -1,23 +1,17 @@
 import { useCallback } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { router } from 'expo-router';
-import {
-  AddIcon,
-  Box,
-  Icon,
-  Input,
-  InputField,
-  InputIcon,
-  InputSlot,
-  Pressable,
-  SearchIcon,
-  Text,
-} from '@gluestack-ui/themed';
+import { AddIcon, Box, Icon, Pressable, Text } from '@gluestack-ui/themed';
 
 import { SchoolCard } from '@/features/schools/components';
 import { useSchools } from '@/features/schools/hooks';
 import type { School } from '@/features/schools/types';
-import { AppHeader, EmptyState, LoadingState } from '@/shared/components';
+import {
+  AppHeader,
+  EmptyState,
+  LoadingState,
+  SearchBar,
+} from '@/shared/components';
 import { colors } from '@/shared/theme';
 
 export default function SchoolsScreen() {
@@ -113,18 +107,11 @@ export default function SchoolsScreen() {
       />
 
       <Box px="$4" pt="$3">
-        <Input borderRadius="$lg" bg="$surface">
-          <InputSlot pl="$3">
-            <InputIcon as={SearchIcon} color="$textSecondary" />
-          </InputSlot>
-          <InputField
-            placeholder="Buscar escola..."
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
-        </Input>
+        <SearchBar
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          placeholder="Buscar escola..."
+        />
       </Box>
 
       <Box flex={1} mt="$2">
