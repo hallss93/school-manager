@@ -12,6 +12,7 @@ import {
   LoadingState,
   SearchBar,
 } from '@/shared/components';
+import { useResponsive } from '@/shared/hooks';
 import { colors } from '@/shared/theme';
 
 export default function SchoolsScreen() {
@@ -25,6 +26,7 @@ export default function SchoolsScreen() {
     setSearchQuery,
     refresh,
   } = useSchools();
+  const { columns } = useResponsive();
 
   const handleOpenSchool = useCallback((school: School) => {
     router.push(`/schools/${school.id}`);
@@ -63,10 +65,15 @@ export default function SchoolsScreen() {
 
     return (
       <FlatList
+        key={`cols-${columns}`}
         data={schools}
         keyExtractor={(item) => item.id}
+        numColumns={columns}
+        columnWrapperStyle={columns > 1 ? { gap: 12 } : undefined}
         renderItem={({ item }) => (
-          <SchoolCard school={item} onPress={handleOpenSchool} />
+          <Box flex={columns > 1 ? 1 : undefined}>
+            <SchoolCard school={item} onPress={handleOpenSchool} />
+          </Box>
         )}
         contentContainerStyle={{ padding: 16, gap: 12 }}
         keyboardShouldPersistTaps="handled"

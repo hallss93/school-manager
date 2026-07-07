@@ -13,7 +13,7 @@ import {
   EmptyState,
   LoadingState,
 } from '@/shared/components';
-import { useAppToast } from '@/shared/hooks';
+import { useAppToast, useResponsive } from '@/shared/hooks';
 import { colors } from '@/shared/theme';
 
 export default function ClassesScreen() {
@@ -31,6 +31,7 @@ export default function ClassesScreen() {
     remove,
   } = useClasses(id);
   const { showToast } = useAppToast();
+  const { columns } = useResponsive();
 
   const [target, setTarget] = useState<SchoolClass | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -104,14 +105,19 @@ export default function ClassesScreen() {
         </Box>
 
         <FlatList
+          key={`cols-${columns}`}
           data={classes}
           keyExtractor={(item) => item.id}
+          numColumns={columns}
+          columnWrapperStyle={columns > 1 ? { gap: 12 } : undefined}
           renderItem={({ item }) => (
-            <ClassCard
-              schoolClass={item}
-              onPress={handleEdit}
-              onDelete={setTarget}
-            />
+            <Box flex={columns > 1 ? 1 : undefined}>
+              <ClassCard
+                schoolClass={item}
+                onPress={handleEdit}
+                onDelete={setTarget}
+              />
+            </Box>
           )}
           contentContainerStyle={{ padding: 16, gap: 12 }}
           refreshControl={
