@@ -12,10 +12,10 @@ import {
 
 import type { School } from '../types';
 
-type SchoolCardProps = {
+type SchoolCardProps = Readonly<{
   school: School;
   onPress?: (school: School) => void;
-};
+}>;
 
 function pluralizeClasses(count: number): string {
   return count === 1 ? '1 turma' : `${count} turmas`;
@@ -29,6 +29,7 @@ export function SchoolCard({ school, onPress }: SchoolCardProps) {
       onPress={() => onPress?.(school)}
       accessibilityRole="button"
       accessibilityLabel={`Abrir escola ${school.name}`}
+      sx={{ ':active': { opacity: 0.7 } }}
     >
       <Box
         bg="$surface"

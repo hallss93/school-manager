@@ -25,6 +25,7 @@ export function ClassCard({ schoolClass, onPress, onDelete }: ClassCardProps) {
       onPress={() => onPress?.(schoolClass)}
       accessibilityRole="button"
       accessibilityLabel={`Editar turma ${schoolClass.name}`}
+      sx={{ ':active': { opacity: 0.7 } }}
     >
       <Box
         bg="$surface"

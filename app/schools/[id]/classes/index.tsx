@@ -11,6 +11,7 @@ import {
   AppHeader,
   ConfirmDialog,
   EmptyState,
+  FadeInView,
   ListSkeleton,
 } from '@/shared/components';
 import { useAppToast, useResponsive } from '@/shared/hooks';
@@ -110,14 +111,16 @@ export default function ClassesScreen() {
           keyExtractor={(item) => item.id}
           numColumns={columns}
           columnWrapperStyle={columns > 1 ? { gap: 12 } : undefined}
-          renderItem={({ item }) => (
-            <Box flex={columns > 1 ? 1 : undefined}>
-              <ClassCard
-                schoolClass={item}
-                onPress={handleEdit}
-                onDelete={setTarget}
-              />
-            </Box>
+          renderItem={({ item, index }) => (
+            <FadeInView delay={Math.min(index, 8) * 40}>
+              <Box flex={columns > 1 ? 1 : undefined}>
+                <ClassCard
+                  schoolClass={item}
+                  onPress={handleEdit}
+                  onDelete={setTarget}
+                />
+              </Box>
+            </FadeInView>
           )}
           contentContainerStyle={{ padding: 16, gap: 12 }}
           refreshControl={

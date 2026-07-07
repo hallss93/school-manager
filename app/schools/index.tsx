@@ -9,6 +9,7 @@ import type { School } from '@/features/schools/types';
 import {
   AppHeader,
   EmptyState,
+  FadeInView,
   ListSkeleton,
   SearchBar,
 } from '@/shared/components';
@@ -70,10 +71,12 @@ export default function SchoolsScreen() {
         keyExtractor={(item) => item.id}
         numColumns={columns}
         columnWrapperStyle={columns > 1 ? { gap: 12 } : undefined}
-        renderItem={({ item }) => (
-          <Box flex={columns > 1 ? 1 : undefined}>
-            <SchoolCard school={item} onPress={handleOpenSchool} />
-          </Box>
+        renderItem={({ item, index }) => (
+          <FadeInView delay={Math.min(index, 8) * 40}>
+            <Box flex={columns > 1 ? 1 : undefined}>
+              <SchoolCard school={item} onPress={handleOpenSchool} />
+            </Box>
+          </FadeInView>
         )}
         contentContainerStyle={{ padding: 16, gap: 12 }}
         keyboardShouldPersistTaps="handled"
