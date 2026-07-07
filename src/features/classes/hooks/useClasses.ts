@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useClassStore } from '../store';
-import type { CreateClassDTO, UpdateClassDTO } from '../types';
+import type { CreateClassDTO, Shift, UpdateClassDTO } from '../types';
+
+export type ShiftFilter = Shift | 'all';
 
 export function useClasses(schoolId: string | undefined) {
   const classesBySchool = useClassStore((state) => state.classesBySchool);
@@ -14,11 +16,20 @@ export function useClasses(schoolId: string | undefined) {
   const deleteClass = useClassStore((state) => state.deleteClass);
 
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [shiftFilter, setShiftFilter] = useState<ShiftFilter>('all');
 
   const classes = useMemo(
     () => (schoolId ? classesBySchool[schoolId] ?? [] : []),
     [classesBySchool, schoolId],
   );
+
+  const filteredClasses = useMemo(() => {
+    if (shiftFilter === 'all') {
+      return classes;
+    }
+
+    return classes.filter((item) => item.shift === shiftFilter);
+  }, [classes, shiftFilter]);
 
   useEffect(() => {
     if (schoolId) {
@@ -58,11 +69,14 @@ export function useClasses(schoolId: string | undefined) {
   );
 
   return {
-    classes,
+    classes: filteredClasses,
+    totalCount: classes.length,
     isLoading,
     isRefreshing,
     isMutating,
     error,
+    shiftFilter,
+    setShiftFilter,
     refresh,
     create,
     update,

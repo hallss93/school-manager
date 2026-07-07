@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { AddIcon, Box, Icon, Pressable } from '@gluestack-ui/themed';
+import { AddIcon, Box, Icon, Pressable, Text } from '@gluestack-ui/themed';
 
-import { ClassCard } from '@/features/classes/components';
+import { ClassCard, ShiftFilter } from '@/features/classes/components';
 import { useClasses } from '@/features/classes/hooks';
 import type { SchoolClass } from '@/features/classes/types';
 import { useSchool } from '@/features/schools/hooks';
@@ -19,8 +19,17 @@ import { colors } from '@/shared/theme';
 export default function ClassesScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { school } = useSchool(id);
-  const { classes, isLoading, isRefreshing, error, refresh, remove } =
-    useClasses(id);
+  const {
+    classes,
+    totalCount,
+    isLoading,
+    isRefreshing,
+    error,
+    shiftFilter,
+    setShiftFilter,
+    refresh,
+    remove,
+  } = useClasses(id);
   const { showToast } = useAppToast();
 
   const [target, setTarget] = useState<SchoolClass | null>(null);
@@ -62,11 +71,11 @@ export default function ClassesScreen() {
   };
 
   const renderContent = () => {
-    if (isLoading && classes.length === 0) {
+    if (isLoading && totalCount === 0) {
       return <LoadingState message="Carregando turmas..." />;
     }
 
-    if (error && classes.length === 0) {
+    if (error && totalCount === 0) {
       return (
         <EmptyState
           title="Erro ao carregar"
@@ -77,7 +86,7 @@ export default function ClassesScreen() {
       );
     }
 
-    if (classes.length === 0) {
+    if (totalCount === 0) {
       return (
         <EmptyState
           title="Nenhuma turma cadastrada"
@@ -89,26 +98,39 @@ export default function ClassesScreen() {
     }
 
     return (
-      <FlatList
-        data={classes}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <ClassCard
-            schoolClass={item}
-            onPress={handleEdit}
-            onDelete={setTarget}
-          />
-        )}
-        contentContainerStyle={{ padding: 16, gap: 12 }}
-        refreshControl={
-          <RefreshControl
-            refreshing={isRefreshing}
-            onRefresh={refresh}
-            colors={[colors.primary]}
-            tintColor={colors.primary}
-          />
-        }
-      />
+      <>
+        <Box px="$4" pt="$3" pb="$1">
+          <ShiftFilter value={shiftFilter} onChange={setShiftFilter} />
+        </Box>
+
+        <FlatList
+          data={classes}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <ClassCard
+              schoolClass={item}
+              onPress={handleEdit}
+              onDelete={setTarget}
+            />
+          )}
+          contentContainerStyle={{ padding: 16, gap: 12 }}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={refresh}
+              colors={[colors.primary]}
+              tintColor={colors.primary}
+            />
+          }
+          ListEmptyComponent={
+            <Box pt="$8">
+              <Text textAlign="center" color="$textSecondary">
+                Nenhuma turma neste turno.
+              </Text>
+            </Box>
+          }
+        />
+      </>
     );
   };
 
