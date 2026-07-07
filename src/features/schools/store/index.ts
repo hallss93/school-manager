@@ -1,0 +1,1 @@
+export { useSchoolStore } from './useSchoolStore';
