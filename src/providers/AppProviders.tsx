@@ -4,10 +4,14 @@ import type { PropsWithChildren } from 'react';
 
 import { gluestackConfig } from '@/shared/theme';
 
+import { MirageProvider } from './MirageProvider';
+
 export function AppProviders({ children }: PropsWithChildren) {
   return (
-    <SafeAreaProvider>
-      <GluestackUIProvider config={gluestackConfig}>{children}</GluestackUIProvider>
-    </SafeAreaProvider>
+    <MirageProvider>
+      <SafeAreaProvider>
+        <GluestackUIProvider config={gluestackConfig}>{children}</GluestackUIProvider>
+      </SafeAreaProvider>
+    </MirageProvider>
   );
 }
