@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { useSchoolStore } from '@/features/schools/store';
 import { ApiClientError } from '@/shared/types';
 
 import { classRepository } from '../services';
@@ -10,6 +11,13 @@ function getErrorMessage(error: unknown, fallback: string): string {
     return error.message;
   }
   return fallback;
+}
+
+function syncSchoolClasses(schoolId: string, classes: SchoolClass[]): void {
+  useSchoolStore.getState().syncSchoolClasses(
+    schoolId,
+    classes.map((item) => ({ id: item.id, name: item.name })),
+  );
 }
 
 interface ClassState {
@@ -42,6 +50,7 @@ export const useClassStore = create<ClassState>((set, get) => ({
         classesBySchool: { ...state.classesBySchool, [schoolId]: classes },
         isLoading: false,
       }));
+      syncSchoolClasses(schoolId, classes);
     } catch (error) {
       set({
         isLoading: false,
@@ -62,6 +71,7 @@ export const useClassStore = create<ClassState>((set, get) => ({
         },
         isMutating: false,
       }));
+      syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
       return created;
     } catch (error) {
       const message = getErrorMessage(error, 'Não foi possível criar a turma');
@@ -84,6 +94,7 @@ export const useClassStore = create<ClassState>((set, get) => ({
         },
         isMutating: false,
       }));
+      syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
       return updated;
     } catch (error) {
       const message = getErrorMessage(error, 'Não foi possível atualizar a turma');
@@ -106,6 +117,7 @@ export const useClassStore = create<ClassState>((set, get) => ({
         },
         isMutating: false,
       }));
+      syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
     } catch (error) {
       const message = getErrorMessage(error, 'Não foi possível excluir a turma');
       set({ isMutating: false, error: message });

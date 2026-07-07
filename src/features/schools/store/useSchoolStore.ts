@@ -3,7 +3,12 @@ import { create } from 'zustand';
 import { ApiClientError } from '@/shared/types';
 
 import { schoolRepository } from '../services';
-import type { CreateSchoolDTO, School, UpdateSchoolDTO } from '../types';
+import type {
+  ClassSummary,
+  CreateSchoolDTO,
+  School,
+  UpdateSchoolDTO,
+} from '../types';
 
 function getErrorMessage(error: unknown, fallback: string): string {
   if (error instanceof ApiClientError) {
@@ -26,6 +31,7 @@ interface SchoolState {
   createSchool: (dto: CreateSchoolDTO) => Promise<School>;
   updateSchool: (id: string, dto: UpdateSchoolDTO) => Promise<School>;
   deleteSchool: (id: string) => Promise<void>;
+  syncSchoolClasses: (schoolId: string, classes: ClassSummary[]) => void;
 }
 
 export const useSchoolStore = create<SchoolState>((set, get) => ({
@@ -95,5 +101,13 @@ export const useSchoolStore = create<SchoolState>((set, get) => ({
       set({ isMutating: false, error: message });
       throw new Error(message);
     }
+  },
+
+  syncSchoolClasses(schoolId, classes) {
+    set((state) => ({
+      schools: state.schools.map((school) =>
+        school.id === schoolId ? { ...school, classes } : school,
+      ),
+    }));
   },
 }));
