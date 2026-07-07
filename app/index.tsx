@@ -1,11 +1,5 @@
-import { Box, Text } from '@gluestack-ui/themed';
+import { Redirect } from 'expo-router';
 
 export default function IndexScreen() {
-  return (
-    <Box flex={1} justifyContent="center" alignItems="center" bg="$background">
-      <Text size="xl" fontWeight="$appSemibold" color="$textPrimary">
-        School Manager
-      </Text>
-    </Box>
-  );
+  return <Redirect href="/schools" />;
 }
