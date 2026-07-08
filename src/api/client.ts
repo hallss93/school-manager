@@ -2,12 +2,21 @@ import type { ApiErrorBody, ApiResponse } from '@/shared/types';
 import { ApiClientError } from '@/shared/types';
 
 import { API_BASE_URL } from './endpoints';
+import { emitNetworkError } from './networkErrorBus';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 
 type RequestOptions = Omit<RequestInit, 'body' | 'method'> & {
   body?: unknown;
 };
+
+const REQUEST_TIMEOUT_MS = 15000;
+
+function createNetworkError(message: string): ApiClientError {
+  const error = new ApiClientError(message, 0, undefined, true);
+  emitNetworkError(error);
+  return error;
+}
 
 async function parseJsonSafe(response: Response): Promise<unknown> {
   const text = await response.text();
@@ -47,18 +56,42 @@ async function request<T>(
   path: string,
   options: RequestOptions = {},
 ): Promise<ApiResponse<T>> {
-  const { body, headers, ...rest } = options;
+  const { body, headers, signal, ...rest } = options;
 
-  const response = await fetch(buildUrl(path), {
-    ...rest,
-    method,
-    headers: {
-      Accept: 'application/json',
-      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-      ...headers,
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  if (signal) {
+    signal.addEventListener('abort', () => controller.abort(), { once: true });
+  }
+
+  let response: Response;
+
+  try {
+    response = await fetch(buildUrl(path), {
+      ...rest,
+      method,
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json',
+        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...headers,
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw createNetworkError(
+        'A conexão demorou muito para responder. Verifique sua internet e tente novamente.',
+      );
+    }
+
+    throw createNetworkError(
+      'Não foi possível conectar ao servidor. Verifique sua conexão com a internet.',
+    );
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   const payload = await parseJsonSafe(response);
 

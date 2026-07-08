@@ -11,11 +11,18 @@ export interface ApiErrorBody {
 export class ApiClientError extends Error {
   readonly status: number;
   readonly body?: ApiErrorBody;
+  readonly isNetworkError: boolean;
 
-  constructor(message: string, status: number, body?: ApiErrorBody) {
+  constructor(
+    message: string,
+    status: number,
+    body?: ApiErrorBody,
+    isNetworkError = false,
+  ) {
     super(message);
     this.name = 'ApiClientError';
     this.status = status;
     this.body = body;
+    this.isNetworkError = isNetworkError;
   }
 }

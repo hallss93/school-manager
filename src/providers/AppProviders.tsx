@@ -4,13 +4,17 @@ import type { PropsWithChildren } from 'react';
 
 import { gluestackConfig } from '@/shared/theme';
 
+import { GlobalNetworkErrorHandler } from './GlobalNetworkErrorHandler';
 import { MirageProvider } from './MirageProvider';
 
-export function AppProviders({ children }: PropsWithChildren) {
+export function AppProviders({ children }: Readonly<PropsWithChildren>) {
   return (
     <MirageProvider>
       <SafeAreaProvider>
-        <GluestackUIProvider config={gluestackConfig}>{children}</GluestackUIProvider>
+        <GluestackUIProvider config={gluestackConfig}>
+          <GlobalNetworkErrorHandler />
+          {children}
+        </GluestackUIProvider>
       </SafeAreaProvider>
     </MirageProvider>
   );
