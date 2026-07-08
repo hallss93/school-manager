@@ -17,9 +17,10 @@ O objetivo é substituir o controle manual em planilhas por uma solução centra
 - [Mock de back-end (MirageJS)](#-mock-de-back-end-miragejs)
 - [Estrutura do projeto](#-estrutura-do-projeto)
 - [Arquitetura](#-arquitetura)
+- [Testes](#-testes)
 - [Scripts disponíveis](#-scripts-disponíveis)
 - [Convenções de código](#-convenções-de-código)
-- [Roadmap](#-roadmap)
+- [Screenshots](#-screenshots)
 
 ---
 
@@ -35,24 +36,32 @@ O objetivo é substituir o controle manual em planilhas por uma solução centra
 - Cadastrar nova turma (nome, turno e ano letivo)
 - Editar e excluir turma
 
-### 🔍 Diferenciais previstos
-- Busca e filtro de escolas/turmas
-- Layout responsivo (mobile/tablet)
+### 🔍 Diferenciais implementados
+- Busca de escolas com _debounce_ e filtro de turmas por turno
+- Layout responsivo (grid em tablets/desktop via `useResponsive`)
+- _Skeleton loading_ e _pull-to-refresh_ nas listas
+- Animações sutis de entrada (fade-in)
+- Tratamento global de erros de rede com _toasts_
+- Persistência local com AsyncStorage (hidratação no Zustand)
 - Componentização e hooks personalizados
-- Testes unitários com Jest / Testing Library
+- Testes unitários com Jest (schemas, repositories e stores)
 
 ---
 
 ## 🧱 Stack tecnológica
 
-| Camada            | Tecnologia                          |
-|-------------------|-------------------------------------|
-| Framework         | Expo (React Native)                 |
-| Linguagem         | TypeScript                          |
-| Navegação         | Expo Router (file-based)            |
-| UI                | Gluestack UI                        |
-| Back-end simulado | MirageJS                            |
-| Alias de imports  | `@/*` → `src/*` (Babel + TS paths)  |
+| Camada             | Tecnologia                          |
+|--------------------|-------------------------------------|
+| Framework          | Expo (React Native)                 |
+| Linguagem          | TypeScript                          |
+| Navegação          | Expo Router (file-based)            |
+| UI                 | Gluestack UI                        |
+| Estado global      | Zustand (com `persist`)             |
+| Formulários        | React Hook Form + Zod               |
+| Persistência local | AsyncStorage                        |
+| Back-end simulado  | MirageJS                            |
+| Testes             | Jest (`jest-expo`)                  |
+| Alias de imports   | `@/*` → `src/*` (Babel + TS paths)  |
 
 ---
 
@@ -184,17 +193,20 @@ school-manager/
 │   │       └── utils.ts          # Helpers de resposta
 │   │
 │   ├── features/                 # Domínios (feature-first)
-│   │   ├── schools/              # components, hooks, store, services, types
-│   │   └── classes/              # components, hooks, store, services, types
+│   │   ├── schools/              # components, hooks, store, services, schemas, types
+│   │   │   └── **/__tests__/      # Testes de schemas, services e store
+│   │   └── classes/              # components, hooks, store, services, schemas, types
+│   │       └── **/__tests__/      # Testes de schemas, services, store e utils
 │   │
 │   ├── shared/                   # Recursos compartilhados
-│   │   ├── components/           # AppHeader, EmptyState, LoadingState
-│   │   ├── hooks/                # Hooks reutilizáveis
+│   │   ├── components/           # AppHeader, EmptyState, LoadingState, SearchBar, Skeleton, FadeInView...
+│   │   ├── hooks/                # useDebounce, useAppToast, useResponsive
+│   │   ├── store/                # zustandStorage (AsyncStorage)
 │   │   ├── theme/                # Tokens de cor, espaçamento, tipografia
-│   │   ├── types/                # Tipos globais (ApiResponse, etc.)
+│   │   ├── types/                # Tipos globais (ApiResponse, ApiClientError...)
 │   │   └── utils/                # Utilitários
 │   │
-│   └── providers/                # AppProviders, MirageProvider
+│   └── providers/                # AppProviders, MirageProvider, GlobalNetworkErrorHandler
 │
 ├── assets/                       # Ícones e imagens
 ├── app.json                      # Configuração do Expo
@@ -232,14 +244,48 @@ UI (telas/componentes)  →  Hooks  →  Store  →  Repository  →  API Client
 
 ---
 
+## 🧪 Testes
+
+Os testes unitários usam **Jest** com o preset `jest-expo`. Cobrem as camadas de negócio independentes de UI:
+
+- **Schemas Zod** (`school`, `class`) — regras de validação e mensagens
+- **Utils** (`shift`) — rótulos e cores dos turnos
+- **Repositories** (`school`, `class`) — endpoints/verbos corretos e propagação de erros (com `@/api` mockado)
+- **Stores Zustand** (`school`, `class`) — CRUD, tratamento de erro e sincronização do resumo de turmas
+
+Rodar a suíte completa:
+
+```bash
+npm test
+```
+
+Modo _watch_ (re-executa ao salvar):
+
+```bash
+npm run test:watch
+```
+
+Relatório de cobertura:
+
+```bash
+npm run test:coverage
+```
+
+Os testes ficam em pastas `__tests__/` próximas ao código testado (co-localização).
+
+---
+
 ## 📜 Scripts disponíveis
 
-| Comando            | Descrição                          |
-|--------------------|------------------------------------|
-| `npm start`        | Inicia o Expo Dev Server           |
-| `npm run android`  | Abre no emulador/dispositivo Android |
-| `npm run ios`      | Abre no simulador iOS (macOS)      |
-| `npm run web`      | Abre a versão web                  |
+| Comando               | Descrição                            |
+|-----------------------|--------------------------------------|
+| `npm start`           | Inicia o Expo Dev Server             |
+| `npm run android`     | Abre no emulador/dispositivo Android |
+| `npm run ios`         | Abre no simulador iOS (macOS)        |
+| `npm run web`         | Abre a versão web                    |
+| `npm test`            | Executa os testes unitários (Jest)   |
+| `npm run test:watch`  | Executa os testes em modo _watch_    |
+| `npm run test:coverage` | Gera o relatório de cobertura      |
 
 ---
 
@@ -250,6 +296,16 @@ UI (telas/componentes)  →  Hooks  →  Store  →  Repository  →  API Client
 - **Tipos/Interfaces**: `PascalCase` (`School`, `CreateSchoolDTO`)
 - **Imports internos**: sempre via alias `@/` (ex.: `@/shared/components`)
 - **Commits**: [Conventional Commits](https://www.conventionalcommits.org/) (`feat`, `fix`, `chore`, `docs`, `test`)
+
+---
+
+## 📸 Screenshots
+
+> Substitua os placeholders abaixo pelas imagens reais em `docs/screenshots/`.
+
+| Lista de escolas | Cadastro de escola | Turmas |
+|------------------|--------------------|--------|
+| ![Lista de escolas](./docs/screenshots/schools.jpg) | ![Cadastro de escola](./docs/screenshots/school-form.jpg) | ![Turmas](./docs/screenshots/classes.jpg) |
 
 ---
 
