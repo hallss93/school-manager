@@ -1,6 +1,8 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 import { useSchoolStore } from '@/features/schools/store';
+import { zustandStorage } from '@/shared/store';
 import { ApiClientError } from '@/shared/types';
 
 import { classRepository } from '../services';
@@ -35,7 +37,9 @@ interface ClassState {
   deleteClass: (schoolId: string, id: string) => Promise<void>;
 }
 
-export const useClassStore = create<ClassState>((set, get) => ({
+export const useClassStore = create<ClassState>()(
+  persist(
+    (set, get) => ({
   classesBySchool: {},
   isLoading: false,
   isMutating: false,
@@ -124,4 +128,11 @@ export const useClassStore = create<ClassState>((set, get) => ({
       throw new Error(message);
     }
   },
-}));
+    }),
+    {
+      name: 'class-store',
+      storage: zustandStorage,
+      partialize: (state) => ({ classesBySchool: state.classesBySchool }),
+    },
+  ),
+);

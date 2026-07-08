@@ -1,5 +1,7 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
+import { zustandStorage } from '@/shared/store';
 import { ApiClientError } from '@/shared/types';
 
 import { schoolRepository } from '../services';
@@ -34,7 +36,9 @@ interface SchoolState {
   syncSchoolClasses: (schoolId: string, classes: ClassSummary[]) => void;
 }
 
-export const useSchoolStore = create<SchoolState>((set, get) => ({
+export const useSchoolStore = create<SchoolState>()(
+  persist(
+    (set, get) => ({
   schools: [],
   isLoading: false,
   isMutating: false,
@@ -110,4 +114,11 @@ export const useSchoolStore = create<SchoolState>((set, get) => ({
       ),
     }));
   },
-}));
+    }),
+    {
+      name: 'school-store',
+      storage: zustandStorage,
+      partialize: (state) => ({ schools: state.schools }),
+    },
+  ),
+);
