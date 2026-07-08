@@ -30,7 +30,11 @@ export function useAppToast() {
         placement: 'top',
         duration: 3000,
         render: ({ id }) => (
-          <Toast nativeID={`toast-${id}`} action={variantAction[variant]} variant="solid">
+          <Toast
+            nativeID={`toast-${id}`}
+            action={variantAction[variant]}
+            variant="solid"
+          >
             <VStack space="xs">
               <ToastTitle>{title}</ToastTitle>
               {description ? (

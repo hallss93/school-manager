@@ -17,7 +17,7 @@ export interface CreateSchoolDTO {
   address: string;
 }
 
-export interface UpdateSchoolDTO extends Partial<CreateSchoolDTO> {}
+export type UpdateSchoolDTO = Partial<CreateSchoolDTO>;
 
 export interface SchoolRecord {
   name: string;

@@ -10,7 +10,9 @@ type MakeServerOptions = {
 
 let mirageServer: ReturnType<typeof createServer> | null = null;
 
-export function makeServer({ environment = 'development' }: MakeServerOptions = {}) {
+export function makeServer({
+  environment = 'development',
+}: MakeServerOptions = {}) {
   if (mirageServer) {
     return mirageServer;
   }

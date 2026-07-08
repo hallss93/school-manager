@@ -1,3 +1,5 @@
+import { ApiClientError } from '@/shared/types';
+
 import { schoolRepository } from '../../services';
 import type { School } from '../../types';
 import { useSchoolStore } from '../useSchoolStore';
@@ -104,6 +106,18 @@ describe('useSchoolStore', () => {
         'Escola Atualizada',
       );
     });
+
+    it('lança erro e registra a mensagem quando falha', async () => {
+      useSchoolStore.setState({ schools: [makeSchool()] });
+      mockedRepo.update.mockRejectedValueOnce(new Error('erro update'));
+
+      await expect(
+        useSchoolStore.getState().updateSchool('s1', { name: 'X' }),
+      ).rejects.toThrow('erro update');
+
+      expect(useSchoolStore.getState().error).toBe('erro update');
+      expect(useSchoolStore.getState().isMutating).toBe(false);
+    });
   });
 
   describe('deleteSchool', () => {
@@ -114,6 +128,40 @@ describe('useSchoolStore', () => {
       await useSchoolStore.getState().deleteSchool('s1');
 
       expect(useSchoolStore.getState().schools).toEqual([]);
+    });
+
+    it('lança erro e registra a mensagem quando falha', async () => {
+      useSchoolStore.setState({ schools: [makeSchool()] });
+      mockedRepo.remove.mockRejectedValueOnce(new Error('erro delete'));
+
+      await expect(
+        useSchoolStore.getState().deleteSchool('s1'),
+      ).rejects.toThrow('erro delete');
+
+      expect(useSchoolStore.getState().error).toBe('erro delete');
+      expect(useSchoolStore.getState().schools).toHaveLength(1);
+    });
+  });
+
+  describe('tratamento de mensagens de erro', () => {
+    it('usa a mensagem de um ApiClientError', async () => {
+      mockedRepo.list.mockRejectedValueOnce(
+        new ApiClientError('Servidor indisponível', 503),
+      );
+
+      await useSchoolStore.getState().fetchSchools();
+
+      expect(useSchoolStore.getState().error).toBe('Servidor indisponível');
+    });
+
+    it('usa mensagem de fallback para erros desconhecidos', async () => {
+      mockedRepo.list.mockRejectedValueOnce('falha string');
+
+      await useSchoolStore.getState().fetchSchools();
+
+      expect(useSchoolStore.getState().error).toBe(
+        'Não foi possível carregar as escolas',
+      );
     });
   });
 

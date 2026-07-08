@@ -1,21 +1,26 @@
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Box, Divider, Icon, Pressable, VStack } from '@gluestack-ui/themed';
-import { TrashIcon } from '@gluestack-ui/themed';
+import {
+  Box,
+  Divider,
+  Icon,
+  Pressable,
+  VStack,
+  TrashIcon,
+} from '@gluestack-ui/themed';
 
 import { ClassForm } from '@/features/classes/components';
 import { useClass, useClasses } from '@/features/classes/hooks';
 import type { ClassFormData } from '@/features/classes/schemas';
-import {
-  AppHeader,
-  ConfirmDialog,
-  EmptyState,
-} from '@/shared/components';
+import { AppHeader, ConfirmDialog, EmptyState } from '@/shared/components';
 import { useAppToast } from '@/shared/hooks';
 
 export default function EditClassScreen() {
-  const { id, classId } = useLocalSearchParams<{ id: string; classId: string }>();
+  const { id, classId } = useLocalSearchParams<{
+    id: string;
+    classId: string;
+  }>();
   const schoolClass = useClass(id, classId);
   const { update, remove } = useClasses(id);
   const { showToast } = useAppToast();

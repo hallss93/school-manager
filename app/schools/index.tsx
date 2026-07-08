@@ -91,7 +91,7 @@ export default function SchoolsScreen() {
         ListEmptyComponent={
           <Box pt="$8">
             <Text textAlign="center" color="$textSecondary">
-              Nenhuma escola encontrada para "{searchQuery}".
+              Nenhuma escola encontrada para &quot;{searchQuery}&quot;.
             </Text>
           </Box>
         }

@@ -15,7 +15,12 @@ const seedData: SeedSchool[] = [
     address: 'Rua das Flores, 123 - Centro',
     classes: [
       { schoolId: '', name: '5º Ano A', shift: 'morning', academicYear: 2026 },
-      { schoolId: '', name: '5º Ano B', shift: 'afternoon', academicYear: 2026 },
+      {
+        schoolId: '',
+        name: '5º Ano B',
+        shift: 'afternoon',
+        academicYear: 2026,
+      },
       { schoolId: '', name: '6º Ano A', shift: 'morning', academicYear: 2026 },
     ],
   },
@@ -23,7 +28,12 @@ const seedData: SeedSchool[] = [
     name: 'EMEI Maria Santos',
     address: 'Av. Brasil, 456 - Jardim América',
     classes: [
-      { schoolId: '', name: 'Maternal II', shift: 'morning', academicYear: 2026 },
+      {
+        schoolId: '',
+        name: 'Maternal II',
+        shift: 'morning',
+        academicYear: 2026,
+      },
       { schoolId: '', name: 'Pré I', shift: 'afternoon', academicYear: 2026 },
     ],
   },
@@ -32,7 +42,12 @@ const seedData: SeedSchool[] = [
     address: 'Rua XV de Novembro, 789 - Vila Nova',
     classes: [
       { schoolId: '', name: '7º Ano A', shift: 'morning', academicYear: 2026 },
-      { schoolId: '', name: '7º Ano B', shift: 'afternoon', academicYear: 2026 },
+      {
+        schoolId: '',
+        name: '7º Ano B',
+        shift: 'afternoon',
+        academicYear: 2026,
+      },
       { schoolId: '', name: '8º Ano A', shift: 'night', academicYear: 2026 },
       { schoolId: '', name: '9º Ano A', shift: 'morning', academicYear: 2026 },
     ],

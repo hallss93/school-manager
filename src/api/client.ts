@@ -111,11 +111,7 @@ async function request<T>(
     throw new ApiClientError(message, response.status);
   }
 
-  if (
-    typeof payload === 'object' &&
-    payload !== null &&
-    'data' in payload
-  ) {
+  if (typeof payload === 'object' && payload !== null && 'data' in payload) {
     return payload as ApiResponse<T>;
   }
 

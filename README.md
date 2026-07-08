@@ -60,7 +60,8 @@ O objetivo é substituir o controle manual em planilhas por uma solução centra
 | Formulários        | React Hook Form + Zod               |
 | Persistência local | AsyncStorage                        |
 | Back-end simulado  | MirageJS                            |
-| Testes             | Jest (`jest-expo`)                  |
+| Testes             | Jest (`jest-expo`) + Testing Library |
+| Lint/Format        | ESLint (`eslint-config-expo`) + Prettier |
 | Alias de imports   | `@/*` → `src/*` (Babel + TS paths)  |
 
 ---
@@ -246,12 +247,14 @@ UI (telas/componentes)  →  Hooks  →  Store  →  Repository  →  API Client
 
 ## 🧪 Testes
 
-Os testes unitários usam **Jest** com o preset `jest-expo`. Cobrem as camadas de negócio independentes de UI:
+Os testes usam **Jest** (`jest-expo`) e **React Native Testing Library**. Cobrem as camadas de negócio e os componentes principais:
 
 - **Schemas Zod** (`school`, `class`) — regras de validação e mensagens
 - **Utils** (`shift`) — rótulos e cores dos turnos
 - **Repositories** (`school`, `class`) — endpoints/verbos corretos e propagação de erros (com `@/api` mockado)
+- **API client** — sucesso, erros HTTP, timeout e falha de rede
 - **Stores Zustand** (`school`, `class`) — CRUD, tratamento de erro e sincronização do resumo de turmas
+- **Componentes** (`SchoolCard`, `SchoolForm`) — render, interação e validação de formulário
 
 Rodar a suíte completa:
 
@@ -283,9 +286,12 @@ Os testes ficam em pastas `__tests__/` próximas ao código testado (co-localiza
 | `npm run android`     | Abre no emulador/dispositivo Android |
 | `npm run ios`         | Abre no simulador iOS (macOS)        |
 | `npm run web`         | Abre a versão web                    |
-| `npm test`            | Executa os testes unitários (Jest)   |
+| `npm test`            | Executa os testes (Jest)             |
 | `npm run test:watch`  | Executa os testes em modo _watch_    |
 | `npm run test:coverage` | Gera o relatório de cobertura      |
+| `npm run lint`        | Roda o ESLint                        |
+| `npm run lint:fix`    | Corrige problemas de lint automaticamente |
+| `npm run format`      | Formata o código com Prettier        |
 
 ---
 

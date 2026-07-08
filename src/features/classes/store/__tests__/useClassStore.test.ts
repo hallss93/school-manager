@@ -129,6 +129,18 @@ describe('useClassStore', () => {
         'Turma Atualizada',
       );
     });
+
+    it('lança erro e registra a mensagem quando falha', async () => {
+      useClassStore.setState({ classesBySchool: { s1: [makeClass()] } });
+      mockedRepo.update.mockRejectedValueOnce(new Error('erro update'));
+
+      await expect(
+        useClassStore.getState().updateClass('s1', 'c1', { name: 'X' }),
+      ).rejects.toThrow('erro update');
+
+      expect(useClassStore.getState().error).toBe('erro update');
+      expect(useClassStore.getState().isMutating).toBe(false);
+    });
   });
 
   describe('deleteClass', () => {
@@ -139,6 +151,18 @@ describe('useClassStore', () => {
       await useClassStore.getState().deleteClass('s1', 'c1');
 
       expect(useClassStore.getState().classesBySchool.s1).toEqual([]);
+    });
+
+    it('lança erro e registra a mensagem quando falha', async () => {
+      useClassStore.setState({ classesBySchool: { s1: [makeClass()] } });
+      mockedRepo.remove.mockRejectedValueOnce(new Error('erro delete'));
+
+      await expect(
+        useClassStore.getState().deleteClass('s1', 'c1'),
+      ).rejects.toThrow('erro delete');
+
+      expect(useClassStore.getState().error).toBe('erro delete');
+      expect(useClassStore.getState().classesBySchool.s1).toHaveLength(1);
     });
   });
 });

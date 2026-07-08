@@ -5,7 +5,13 @@ export default function NotFoundScreen() {
   return (
     <>
       <Stack.Screen options={{ title: 'Página não encontrada' }} />
-      <Box flex={1} justifyContent="center" alignItems="center" bg="$background" px="$6">
+      <Box
+        flex={1}
+        justifyContent="center"
+        alignItems="center"
+        bg="$background"
+        px="$6"
+      >
         <Text size="xl" fontWeight="$appSemibold" color="$textPrimary" mb="$2">
           Página não encontrada
         </Text>

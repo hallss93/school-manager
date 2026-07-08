@@ -16,7 +16,7 @@ export interface CreateClassDTO {
   academicYear: number;
 }
 
-export interface UpdateClassDTO extends Partial<CreateClassDTO> {}
+export type UpdateClassDTO = Partial<CreateClassDTO>;
 
 export interface SchoolClassRecord {
   schoolId: string;

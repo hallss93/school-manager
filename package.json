@@ -10,7 +10,11 @@
     "web": "expo start --web",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "jest": {
     "preset": "jest-expo",
@@ -21,9 +25,13 @@
       "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|@gluestack-ui/.*|@gluestack-style/.*|@legendapp/.*))"
     ],
     "collectCoverageFrom": [
-      "src/features/**/schemas/**/*.ts",
-      "src/features/**/services/**/*.ts",
-      "src/features/**/store/**/*.ts"
+      "src/**/*.{ts,tsx}",
+      "app/**/*.{ts,tsx}",
+      "!src/**/*.d.ts",
+      "!src/**/index.ts",
+      "!src/**/types/**",
+      "!src/test/**",
+      "!src/api/mirage/seeds/**"
     ]
   },
   "dependencies": {
@@ -53,11 +61,18 @@
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.86.0",
-    "@types/jest": "^30.0.0",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^29.5.14",
     "@types/react": "~19.2.2",
     "babel-plugin-module-resolver": "^5.0.2",
+    "eslint": "^9.39.4",
+    "eslint-config-expo": "^57.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
     "jest": "~29.7.0",
     "jest-expo": "~57.0.1",
+    "prettier": "^3.9.4",
+    "react-test-renderer": "^19.2.3",
     "typescript": "~6.0.3"
   },
   "overrides": {

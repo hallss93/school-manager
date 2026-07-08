@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, type DimensionValue, Easing } from 'react-native';
 
 import { colors } from '@/shared/theme';
@@ -14,7 +14,7 @@ export function Skeleton({
   height = 16,
   borderRadius = 8,
 }: SkeletonProps) {
-  const opacity = useRef(new Animated.Value(0.4)).current;
+  const [opacity] = useState(() => new Animated.Value(0.4));
 
   useEffect(() => {
     const animation = Animated.loop(

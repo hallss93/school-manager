@@ -77,7 +77,9 @@ export function ClassForm({
               />
             </Input>
             <FormControlError>
-              <FormControlErrorText>{errors.name?.message}</FormControlErrorText>
+              <FormControlErrorText>
+                {errors.name?.message}
+              </FormControlErrorText>
             </FormControlError>
           </FormControl>
         )}
@@ -116,7 +118,9 @@ export function ClassForm({
               </SelectPortal>
             </Select>
             <FormControlError>
-              <FormControlErrorText>{errors.shift?.message}</FormControlErrorText>
+              <FormControlErrorText>
+                {errors.shift?.message}
+              </FormControlErrorText>
             </FormControlError>
           </FormControl>
         )}

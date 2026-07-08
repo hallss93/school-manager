@@ -41,7 +41,8 @@ export function SchoolForm({
     mode: 'onBlur',
   });
 
-  const submitLabel = mode === 'edit' ? 'Salvar alterações' : 'Cadastrar escola';
+  const submitLabel =
+    mode === 'edit' ? 'Salvar alterações' : 'Cadastrar escola';
 
   return (
     <VStack space="lg">
@@ -63,7 +64,9 @@ export function SchoolForm({
               />
             </Input>
             <FormControlError>
-              <FormControlErrorText>{errors.name?.message}</FormControlErrorText>
+              <FormControlErrorText>
+                {errors.name?.message}
+              </FormControlErrorText>
             </FormControlError>
           </FormControl>
         )}
@@ -86,7 +89,9 @@ export function SchoolForm({
               />
             </Input>
             <FormControlError>
-              <FormControlErrorText>{errors.address?.message}</FormControlErrorText>
+              <FormControlErrorText>
+                {errors.address?.message}
+              </FormControlErrorText>
             </FormControlError>
           </FormControl>
         )}

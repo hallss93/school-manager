@@ -7,7 +7,9 @@ const listeners = new Set<NetworkErrorListener>();
 let lastEmittedAt = 0;
 const THROTTLE_MS = 4000;
 
-export function subscribeToNetworkErrors(listener: NetworkErrorListener): () => void {
+export function subscribeToNetworkErrors(
+  listener: NetworkErrorListener,
+): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);

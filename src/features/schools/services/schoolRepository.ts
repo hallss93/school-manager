@@ -1,10 +1,6 @@
 import { apiClient, endpoints } from '@/api';
 
-import type {
-  CreateSchoolDTO,
-  School,
-  UpdateSchoolDTO,
-} from '../types';
+import type { CreateSchoolDTO, School, UpdateSchoolDTO } from '../types';
 
 export interface SchoolRepository {
   list(): Promise<School[]>;

@@ -40,94 +40,106 @@ interface ClassState {
 export const useClassStore = create<ClassState>()(
   persist(
     (set, get) => ({
-  classesBySchool: {},
-  isLoading: false,
-  isMutating: false,
-  error: null,
+      classesBySchool: {},
+      isLoading: false,
+      isMutating: false,
+      error: null,
 
-  async fetchClasses(schoolId) {
-    set({ isLoading: true, error: null });
+      async fetchClasses(schoolId) {
+        set({ isLoading: true, error: null });
 
-    try {
-      const classes = await classRepository.listBySchool(schoolId);
-      set((state) => ({
-        classesBySchool: { ...state.classesBySchool, [schoolId]: classes },
-        isLoading: false,
-      }));
-      syncSchoolClasses(schoolId, classes);
-    } catch (error) {
-      set({
-        isLoading: false,
-        error: getErrorMessage(error, 'Não foi possível carregar as turmas'),
-      });
-    }
-  },
+        try {
+          const classes = await classRepository.listBySchool(schoolId);
+          set((state) => ({
+            classesBySchool: { ...state.classesBySchool, [schoolId]: classes },
+            isLoading: false,
+          }));
+          syncSchoolClasses(schoolId, classes);
+        } catch (error) {
+          set({
+            isLoading: false,
+            error: getErrorMessage(
+              error,
+              'Não foi possível carregar as turmas',
+            ),
+          });
+        }
+      },
 
-  async createClass(schoolId, dto) {
-    set({ isMutating: true, error: null });
+      async createClass(schoolId, dto) {
+        set({ isMutating: true, error: null });
 
-    try {
-      const created = await classRepository.create(schoolId, dto);
-      set((state) => ({
-        classesBySchool: {
-          ...state.classesBySchool,
-          [schoolId]: [...(state.classesBySchool[schoolId] ?? []), created],
-        },
-        isMutating: false,
-      }));
-      syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
-      return created;
-    } catch (error) {
-      const message = getErrorMessage(error, 'Não foi possível criar a turma');
-      set({ isMutating: false, error: message });
-      throw new Error(message);
-    }
-  },
+        try {
+          const created = await classRepository.create(schoolId, dto);
+          set((state) => ({
+            classesBySchool: {
+              ...state.classesBySchool,
+              [schoolId]: [...(state.classesBySchool[schoolId] ?? []), created],
+            },
+            isMutating: false,
+          }));
+          syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
+          return created;
+        } catch (error) {
+          const message = getErrorMessage(
+            error,
+            'Não foi possível criar a turma',
+          );
+          set({ isMutating: false, error: message });
+          throw new Error(message);
+        }
+      },
 
-  async updateClass(schoolId, id, dto) {
-    set({ isMutating: true, error: null });
+      async updateClass(schoolId, id, dto) {
+        set({ isMutating: true, error: null });
 
-    try {
-      const updated = await classRepository.update(id, dto);
-      set((state) => ({
-        classesBySchool: {
-          ...state.classesBySchool,
-          [schoolId]: (state.classesBySchool[schoolId] ?? []).map((item) =>
-            item.id === id ? updated : item,
-          ),
-        },
-        isMutating: false,
-      }));
-      syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
-      return updated;
-    } catch (error) {
-      const message = getErrorMessage(error, 'Não foi possível atualizar a turma');
-      set({ isMutating: false, error: message });
-      throw new Error(message);
-    }
-  },
+        try {
+          const updated = await classRepository.update(id, dto);
+          set((state) => ({
+            classesBySchool: {
+              ...state.classesBySchool,
+              [schoolId]: (state.classesBySchool[schoolId] ?? []).map((item) =>
+                item.id === id ? updated : item,
+              ),
+            },
+            isMutating: false,
+          }));
+          syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
+          return updated;
+        } catch (error) {
+          const message = getErrorMessage(
+            error,
+            'Não foi possível atualizar a turma',
+          );
+          set({ isMutating: false, error: message });
+          throw new Error(message);
+        }
+      },
 
-  async deleteClass(schoolId, id) {
-    set({ isMutating: true, error: null });
+      async deleteClass(schoolId, id) {
+        set({ isMutating: true, error: null });
 
-    try {
-      await classRepository.remove(id);
-      set((state) => ({
-        classesBySchool: {
-          ...state.classesBySchool,
-          [schoolId]: (state.classesBySchool[schoolId] ?? []).filter(
-            (item) => item.id !== id,
-          ),
-        },
-        isMutating: false,
-      }));
-      syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
-    } catch (error) {
-      const message = getErrorMessage(error, 'Não foi possível excluir a turma');
-      set({ isMutating: false, error: message });
-      throw new Error(message);
-    }
-  },
+        try {
+          await classRepository.remove(id);
+          set((state) => ({
+            classesBySchool: {
+              ...state.classesBySchool,
+              [schoolId]: (state.classesBySchool[schoolId] ?? []).filter(
+                (item) => item.id !== id,
+              ),
+            },
+            isMutating: false,
+          }));
+          syncSchoolClasses(schoolId, get().classesBySchool[schoolId] ?? []);
+        } catch (error) {
+          const message = getErrorMessage(
+            error,
+            'Não foi possível excluir a turma',
+          );
+          set({ isMutating: false, error: message });
+          throw new Error(message);
+        }
+      },
     }),
     {
       name: 'class-store',

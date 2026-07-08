@@ -15,7 +15,10 @@ type FilterChip = {
 
 const chips: FilterChip[] = [
   { value: 'all', label: 'Todos' },
-  ...shiftOptions.map((option) => ({ value: option.value, label: option.label })),
+  ...shiftOptions.map((option) => ({
+    value: option.value,
+    label: option.label,
+  })),
 ];
 
 export function ShiftFilter({ value, onChange }: ShiftFilterProps) {

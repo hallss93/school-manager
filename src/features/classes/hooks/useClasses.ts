@@ -19,7 +19,7 @@ export function useClasses(schoolId: string | undefined) {
   const [shiftFilter, setShiftFilter] = useState<ShiftFilter>('all');
 
   const classes = useMemo(
-    () => (schoolId ? classesBySchool[schoolId] ?? [] : []),
+    () => (schoolId ? (classesBySchool[schoolId] ?? []) : []),
     [classesBySchool, schoolId],
   );
 

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 
 type FadeInViewProps = Readonly<{
@@ -16,7 +16,7 @@ export function FadeInView({
   offsetY = 12,
   duration = 260,
 }: FadeInViewProps) {
-  const progress = useRef(new Animated.Value(0)).current;
+  const [progress] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     const animation = Animated.timing(progress, {
@@ -38,7 +38,9 @@ export function FadeInView({
   });
 
   return (
-    <Animated.View style={{ flex: 1, opacity: progress, transform: [{ translateY }] }}>
+    <Animated.View
+      style={{ flex: 1, opacity: progress, transform: [{ translateY }] }}
+    >
       {children}
     </Animated.View>
   );

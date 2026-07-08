@@ -1,23 +1,38 @@
 import type { Request } from 'miragejs';
 
-import type { CreateSchoolDTO, School, SchoolRecord, UpdateSchoolDTO } from '@/features/schools/types';
+import type {
+  CreateSchoolDTO,
+  School,
+  SchoolRecord,
+  UpdateSchoolDTO,
+} from '@/features/schools/types';
 import type { SchoolClassRecord } from '@/features/classes/types';
 
-import { errorResponse, jsonResponse, nowIso, parseBody, readModel } from '../utils';
+import {
+  errorResponse,
+  jsonResponse,
+  nowIso,
+  parseBody,
+  readModel,
+} from '../utils';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type MirageSchema = any;
 
 function getClassSummaries(schema: MirageSchema, schoolId: string) {
   return schema
     .where('schoolClass', { schoolId })
-    .models.map((schoolClass: { id: string; attrs: Pick<SchoolClassRecord, 'name'> }) => {
-      const data = readModel(schoolClass);
-      return { id: data.id, name: data.name };
-    });
+    .models.map(
+      (schoolClass: { id: string; attrs: Pick<SchoolClassRecord, 'name'> }) => {
+        const data = readModel(schoolClass);
+        return { id: data.id, name: data.name };
+      },
+    );
 }
 
-function serializeSchool(schema: MirageSchema, schoolId: string): School | null {
+function serializeSchool(
+  schema: MirageSchema,
+  schoolId: string,
+): School | null {
   const school = schema.find('school', schoolId);
 
   if (!school) {
@@ -36,12 +51,13 @@ function serializeSchool(schema: MirageSchema, schoolId: string): School | null 
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function registerSchoolRoutes(server: any) {
   server.get('/schools', (schema: MirageSchema) => {
-    const schools = schema.all('school').models.map((school: { id: string }) =>
-      serializeSchool(schema, school.id),
-    ) as School[];
+    const schools = schema
+      .all('school')
+      .models.map((school: { id: string }) =>
+        serializeSchool(schema, school.id),
+      ) as School[];
 
     return jsonResponse(schools);
   });
@@ -115,6 +131,9 @@ export function registerSchoolRoutes(server: any) {
 
     school.destroy();
 
-    return jsonResponse({ id: request.params.id }, 'Escola excluída com sucesso');
+    return jsonResponse(
+      { id: request.params.id },
+      'Escola excluída com sucesso',
+    );
   });
 }

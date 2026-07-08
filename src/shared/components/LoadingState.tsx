@@ -1,9 +1,4 @@
-import {
-  Center,
-  Spinner,
-  Text,
-  VStack,
-} from '@gluestack-ui/themed';
+import { Center, Spinner, Text, VStack } from '@gluestack-ui/themed';
 
 type LoadingStateProps = {
   message?: string;

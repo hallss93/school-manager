@@ -64,7 +64,9 @@ export default function ClassesScreen() {
       showToast({
         title: 'Erro ao excluir',
         description:
-          err instanceof Error ? err.message : 'Não foi possível excluir a turma.',
+          err instanceof Error
+            ? err.message
+            : 'Não foi possível excluir a turma.',
         variant: 'error',
       });
     } finally {
