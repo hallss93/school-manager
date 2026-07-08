@@ -30,7 +30,7 @@ import {
   defaultClassValues,
   type ClassFormData,
 } from '../schemas';
-import { shiftOptions } from '../utils';
+import { getShiftLabel, shiftOptions } from '../utils';
 
 type ClassFormProps = Readonly<{
   mode?: 'create' | 'edit';
@@ -93,7 +93,10 @@ export function ClassForm({
             </FormControlLabel>
             <Select selectedValue={value} onValueChange={onChange}>
               <SelectTrigger variant="outline" size="md">
-                <SelectInput placeholder="Selecione o turno" />
+                <SelectInput
+                  placeholder="Selecione o turno"
+                  value={value ? getShiftLabel(value) : ''}
+                />
                 <SelectIcon mr="$3" as={ChevronDownIcon} />
               </SelectTrigger>
               <SelectPortal>
@@ -132,7 +135,7 @@ export function ClassForm({
                 placeholder="Ex.: 2026"
                 value={Number.isFinite(value) ? String(value) : ''}
                 onChangeText={(text) => {
-                  const digits = text.replace(/[^0-9]/g, '');
+                  const digits = text.replace(/\D/g, '');
                   onChange(digits === '' ? Number.NaN : Number(digits));
                 }}
                 onBlur={onBlur}
